@@ -955,6 +955,24 @@ textarea.input {
   box-shadow: 0 0 0 2px var(--orange), var(--shadow-lg);
 }
 
+/* "Watched in a theatre" badge on diary posters */
+.card__theater {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 2px 8px rgba(20, 17, 14, 0.35);
+}
+.card__theater--low {
+  top: 40px; /* sits under the score badge when both show */
+}
+
 /* Quick "+ add to diary" on film posters */
 .card-wrap {
   position: relative;

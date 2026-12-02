@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import JournalRow from '../components/JournalRow.jsx';
 import MediaCard from '../components/MediaCard.jsx';
+import { DIARY_DEFAULTS, DiaryEntries, DiaryToolbar } from '../components/DiaryView.jsx';
 import ReviewCard from '../components/ReviewCard.jsx';
 import StatsStrip from '../components/StatsStrip.jsx';
 import Tabs from '../components/Tabs.jsx';
@@ -57,34 +57,20 @@ function EditProfile({ user, onDone }) {
 }
 
 function ProfileDiary({ username }) {
-  const [type, setType] = useState('all');
-  const list = useAsync(() => api(`/users/${username}/journal`, { params: { type: type === 'all' ? '' : type } }), [username, type]);
+  const [filters, setFilters] = useState(DIARY_DEFAULTS);
+  const { type, status, sort } = filters;
+  const list = useAsync(
+    () => api(`/users/${username}/journal`, { params: { type: type === 'all' ? '' : type, status, sort } }),
+    [username, type, status, sort]
+  );
   return (
     <>
-      <div className="toolbar">
-        <Tabs
-          small
-          value={type}
-          onChange={setType}
-          options={[
-            ['all', 'All'],
-            ['movie', 'Films'],
-            ['tv', 'Series'],
-            ['anime', 'Anime'],
-          ]}
-        />
-      </div>
-      {list.loading ? (
-        <Loader />
-      ) : !list.data?.length ? (
-        <EmptyState title="Nothing logged here yet." />
-      ) : (
-        <div className="jlist">
-          {list.data.map((e) => (
-            <JournalRow key={e.id} entry={e} />
-          ))}
-        </div>
-      )}
+      <DiaryToolbar smallTabs value={filters} onChange={(key, value) => setFilters((f) => ({ ...f, [key]: value }))} />
+      <DiaryEntries
+        list={list}
+        view={filters.view}
+        empty={<EmptyState title={type === 'all' && !status ? 'Nothing logged here yet.' : 'Nothing matches these filters.'} />}
+      />
     </>
   );
 }

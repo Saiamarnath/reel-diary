@@ -4,6 +4,7 @@ import { api, img, titleUrl, typeLabel } from '../utils/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useDiary } from '../context/DiaryContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
+import TheaterIcon from './TheaterIcon.jsx';
 
 /** "+" on a film poster: logs it to the diary as Completed, no watch date. */
 function QuickAdd({ item }) {
@@ -70,6 +71,11 @@ function CardLink({ item, subtitle, showScore }) {
           <div className="card__noposter">{item.title}</div>
         )}
         {showScore && item.voteAverage ? <span className="card__score">★ {item.voteAverage.toFixed(1)}</span> : null}
+        {item.inTheater && (
+          <span className={`card__theater${showScore && item.voteAverage ? ' card__theater--low' : ''}`} title="Watched in a theatre">
+            <TheaterIcon size={22} />
+          </span>
+        )}
         <span className="card__type">{typeLabel(item)}</span>
       </div>
       <div className="card__meta">
