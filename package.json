@@ -1,0 +1,19 @@
+{
+  "name": "reel-diary",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Journal the films, series and anime you watch — seasons, episodes, ratings and reviews.",
+  "scripts": {
+    "postinstall": "cd server && npm install && cd ../client && npm install --include=dev",
+    "setup": "node scripts/setup.mjs",
+    "dev": "concurrently -k -n api,web -c yellow,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}

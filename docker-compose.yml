@@ -1,0 +1,14 @@
+# Optional: a local MongoDB for development.  `docker compose up -d`
+# Matches the default MONGODB_URI in server/.env.example.
+services:
+  mongo:
+    image: mongo:7
+    container_name: reel-diary-mongo
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+
+volumes:
+  mongo-data:

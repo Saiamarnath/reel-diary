@@ -1,0 +1,27 @@
+# Render Blueprint — one free web service that serves both the API and the React app.
+# Render dashboard → New → Blueprint → pick this repo. You'll be asked for the `sync: false` values.
+services:
+  - type: web
+    name: reel-diary
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: MONGODB_URI
+        sync: false
+      - key: TMDB_API_KEY
+        sync: false
+      - key: TMDB_READ_TOKEN
+        sync: false
+      - key: OMDB_API_KEY
+        sync: false
