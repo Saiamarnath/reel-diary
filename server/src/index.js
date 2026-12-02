@@ -38,6 +38,9 @@ app.use(
       },
     },
     crossOriginEmbedderPolicy: false,
+    // helmet's default is "no-referrer", but YouTube refuses embeds that don't say which
+    // site they're on (player "Error 153"). This sends only our origin, never page paths.
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
   })
 );
 app.use(compression());
